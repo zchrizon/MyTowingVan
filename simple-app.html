@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Towing Van App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1581289011623-7d15be8a7c69?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+        }
+        .feature-card {
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            height: 100%;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        .tow-form {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        .emergency-btn {
+            background-color: #dc3545;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">MyTowingVan</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#request-tow">Request Tow</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#reviews">Reviews</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <button class="btn btn-outline-light me-2">Login</button>
+                    <button class="btn btn-primary">Register</button>
+                    <button class="btn emergency-btn ms-2">Emergency</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-4">Fast & Reliable Towing Services</h1>
+            <p class="lead mb-5">Request a tow truck with just a few taps. We'll connect you with trusted towing services in your area.</p>
+            <a href="#request-tow" class="btn btn-primary btn-lg px-5 py-3">Request a Tow Now</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Why Choose MyTowingVan?</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card p-4 text-center">
+                        <div class="fs-1 mb-3">📍</div>
+                        <h3>Location-Based Services</h3>
+                        <p>Find the nearest available towing service based on your current location.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card p-4 text-center">
+                        <div class="fs-1 mb-3">⭐</div>
+                        <h3>Verified Reviews</h3>
+                        <p>Read authentic reviews from real customers to choose the best service.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card p-4 text-center">
+                        <div class="fs-1 mb-3">🕒</div>
+                        <h3>Real-Time Updates</h3>
+                        <p>Track your tow truck's location and get accurate ETA notifications.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Request Tow Section -->
+    <section id="request-tow" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Request a Tow</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="tow-form">
+                        <form id="towRequestForm">
+                            <div class="mb-4">
+                                <h4>Vehicle Information</h4>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="vehicleType" class="form-label">Vehicle Type</label>
+                                        <select class="form-select" id="vehicleType" required>
+                                            <option value="" selected disabled>Select vehicle type</option>
+                                            <option value="sedan">Sedan</option>
+                                            <option value="suv">SUV</option>
+                                            <option value="truck">Truck</option>
+                                            <option value="motorcycle">Motorcycle</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="vehicleCondition" class="form-label">Vehicle Condition</label>
+                                        <select class="form-select" id="vehicleCondition">
+                                            <option value="drivable">Drivable</option>
+                                            <option value="not_drivable">Not Drivable</option>
+                                            <option value="accident">Accident Damage</option>
+                                            <option value="flat_tire">Flat Tire</option>
+                                            <option value="battery">Dead Battery</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <h4>Location Details</h4>
+                                <div class="mb-3">
+                                    <label for="pickupLocation" class="form-label">Pickup Location</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="pickupLocation" placeholder="Enter pickup address" required>
+                                        <button class="btn btn-outline-secondary" type="button" id="useCurrentLocation">
+                                            Current Location
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="dropoffLocation" class="form-label">Dropoff Location</label>
+                                    <input type="text" class="form-control" id="dropoffLocation" placeholder="Enter destination address" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <h4>Additional Information</h4>
+                                <div class="mb-3">
+                                    <label for="towNotes" class="form-label">Notes for Driver</label>
+                                    <textarea class="form-control" id="towNotes" rows="3" placeholder="Any special instructions or details about your vehicle"></textarea>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="scheduleForLater">
+                                        <label class="form-check-label" for="scheduleForLater">
+                                            Schedule for later
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3 d-none" id="schedulingOptions">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label for="scheduleDate" class="form-label">Date</label>
+                                            <input type="date" class="form-control" id="scheduleDate">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="scheduleTime" class="form-label">Time</label>
+                                            <input type="time" class="form-control" id="scheduleTime">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="vehiclePhotos" class="form-label">Upload Photos (Optional)</label>
+                                    <input type="file" class="form-control" id="vehiclePhotos" multiple accept="image/*">
+                                </div>
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg">Request Tow</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Customer Reviews</h2>
+            
+            <!-- Review Form -->
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card shadow">
+                        <div class="card-header bg-primary text-white">
+                            <h4 class="mb-0">Write a Review</h4>
+                        </div>
+                        <div class="card-body">
+                            <form id="reviewForm">
+                                <div class="mb-3">
+                                    <label for="reviewName" class="form-label">Your Name</label>
+                                    <input type="text" class="form-control" id="reviewName" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Rating</label>
+                                    <div class="rating-stars mb-2">
+                                        <span class="star" data-rating="1">★</span>
+                                        <span class="star" data-rating="2">★</span>
+                                        <span class="star" data-rating="3">★</span>
+                                        <span class="star" data-rating="4">★</span>
+                                        <span class="star" data-rating="5">★</span>
+                                        <input type="hidden" id="ratingValue" value="0" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="serviceType" class="form-label">Service Type</label>
+                                    <select class="form-select" id="serviceType" required>
+                                        <option value="" selected disabled>Select service type</option>
+                                        <option value="Emergency Tow">Emergency Tow</option>
+                                        <option value="Scheduled Tow">Scheduled Tow</option>
+                                        <option value="Breakdown">Breakdown</option>
+                                        <option value="Flat Tire">Flat Tire</option>
+                                        <option value="Dead Battery">Dead Battery</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="reviewText" class="form-label">Your Review</label>
+                                    <textarea class="form-control" id="reviewText" rows="3" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Submit Review</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Filter Options -->
+            <div class="row mb-4">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <div class="input-group">
+                        <span class="input-group-text">Filter by Rating</span>
+                        <select class="form-select" id="ratingFilter">
+                            <option value="all">All Ratings</option>
+                            <option value="5">5 Stars</option>
+                            <option value="4">4 Stars</option>
+                            <option value="3">3 Stars</option>
+                            <option value="2">2 Stars</option>
+                            <option value="1">1 Star</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text">Sort by</span>
+                        <select class="form-select" id="reviewSort">
+                            <option value="newest">Newest First</option>
+                            <option value="highest">Highest Rated</option>
+                            <option value="lowest">Lowest Rated</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Reviews List -->
+            <div class="row" id="reviewsList">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100 review-card" data-rating="5">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-2">
+                                <h5 class="card-title">John D.</h5>
+                                <div class="text-warning">★★★★★</div>
+                            </div>
+                            <p class="card-text">"The driver arrived within 15 minutes of my request. Very professional and helpful during a stressful situation. Highly recommend!"</p>
+                        </div>
+                        <div class="card-footer text-muted">
+                            Sedan • Emergency Tow
+                            <div class="mt-2 small text-end">2 days ago</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100 review-card" data-rating="4">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-2">
+                                <h5 class="card-title">Sarah M.</h5>
+                                <div class="text-warning">★★★★☆</div>
+                            </div>
+                            <p class="card-text">"Great service overall. The app was easy to use and I could track the driver's location. The only reason for 4 stars is that they were about 10 minutes late."</p>
+                        </div>
+                        <div class="card-footer text-muted">
+                            SUV • Scheduled Tow
+                            <div class="mt-2 small text-end">1 week ago</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100 review-card" data-rating="5">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-2">
+                                <h5 class="card-title">Robert T.</h5>
+                                <div class="text-warning">★★★★★</div>
+                            </div>
+                            <p class="card-text">"This app saved me when my truck broke down on the highway. The in-app messaging feature was particularly helpful to communicate with the driver."</p>
+                        </div>
+                        <div class="card-footer text-muted">
+                            Truck • Breakdown
+                            <div class="mt-2 small text-end">3 days ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Load More Button -->
+            <div class="text-center mt-4">
+                <button id="loadMoreReviews" class="btn btn-outline-primary">Load More Reviews</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <h5>MyTowingVan</h5>
+                    <p>Connecting you with reliable towing services when you need them most.</p>
+                </div>
+                <div class="col-md-3 mb-3 mb-md-0">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white">Home</a></li>
+                        <li><a href="#request-tow" class="text-white">Request Tow</a></li>
+                        <li><a href="#reviews" class="text-white">Reviews</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Contact</h5>
+                    <p>1-800-TOW-HELP<br>support@mytowingvan.com</p>
+                </div>
+            </div>
+            <hr class="my-3 bg-light opacity-25">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2023 MyTowingVan. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Toggle scheduling options
+            const scheduleCheckbox = document.getElementById('scheduleForLater');
+            const schedulingOptions = document.getElementById('schedulingOptions');
+            
+            if (scheduleCheckbox && schedulingOptions) {
+                scheduleCheckbox.addEventListener('change', function() {
+                    if (this.checked) {
+                        schedulingOptions.classList.remove('d-none');
+                    } else {
+                        schedulingOptions.classList.add('d-none');
+                    }
+                });
+            }
+            
+            // Use current location
+            const locationBtn = document.getElementById('useCurrentLocation');
+            const pickupInput = document.getElementById('pickupLocation');
+            
+            if (locationBtn && pickupInput) {
+                locationBtn.addEventListener('click', function() {
+                    if (navigator.geolocation) {
+                        navigator.geolocation.getCurrentPosition(function(position) {
+                            const lat = position.coords.latitude;
+                            const lng = position.coords.longitude;
+                            pickupInput.value = `Current Location (${lat.toFixed(6)}, ${lng.toFixed(6)})`;
+                        }, function() {
+                            alert('Unable to get your location. Please enter your address manually.');
+                        });
+                    } else {
+                        alert('Geolocation is not supported by your browser. Please enter your address manually.');
+                    }
+                });
+            }
+            
+            // Form submission
+            const towForm = document.getElementById('towRequestForm');
+            if (towForm) {
+                towForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Tow request submitted successfully! A driver will be assigned to you shortly.');
+                });
+            }
+            
+            // Review System Functionality
+            // Star Rating System
+            const stars = document.querySelectorAll('.rating-stars .star');
+            const ratingInput = document.getElementById('ratingValue');
+            
+            if (stars.length > 0 && ratingInput) {
+                stars.forEach(star => {
+                    // Hover effect
+                    star.addEventListener('mouseover', function() {
+                        const rating = this.getAttribute('data-rating');
+                        highlightStars(rating);
+                    });
+                    
+                    // Click to set rating
+                    star.addEventListener('click', function() {
+                        const rating = this.getAttribute('data-rating');
+                        ratingInput.value = rating;
+                        highlightStars(rating);
+                    });
+                });
+                
+                // Reset stars when mouse leaves the container
+                document.querySelector('.rating-stars').addEventListener('mouseleave', function() {
+                    const currentRating = ratingInput.value;
+                    highlightStars(currentRating);
+                });
+                
+                function highlightStars(rating) {
+                    stars.forEach(star => {
+                        const starRating = star.getAttribute('data-rating');
+                        if (starRating <= rating) {
+                            star.classList.add('active');
+                        } else {
+                            star.classList.remove('active');
+                        }
+                    });
+                }
+            }
+            
+            // Review Form Submission
+            const reviewForm = document.getElementById('reviewForm');
+            if (reviewForm) {
+                reviewForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Get form values
+                    const name = document.getElementById('reviewName').value;
+                    const rating = document.getElementById('ratingValue').value;
+                    const serviceType = document.getElementById('serviceType').value;
+                    const reviewText = document.getElementById('reviewText').value;
+                    
+                    // Validate rating
+                    if (rating === '0') {
+                        alert('Please select a rating');
+                        return;
+                    }
+                    
+                    // Create new review card
+                    addNewReview(name, rating, serviceType, reviewText);
+                    
+                    // Reset form
+                    this.reset();
+                    ratingInput.value = '0';
+                    highlightStars(0);
+                    
+                    alert('Thank you for your review!');
+                });
+            }
+            
+            // Add new review to the list
+            function addNewReview(name, rating, serviceType, reviewText) {
+                const reviewsList = document.getElementById('reviewsList');
+                
+                // Create stars HTML
+                let starsHTML = '';
+                for (let i = 1; i <= 5; i++) {
+                    starsHTML += i <= rating ? '★' : '☆';
+                }
+                
+                // Create new review card
+                const reviewCard = document.createElement('div');
+                reviewCard.className = 'col-lg-4 col-md-6 mb-4';
+                reviewCard.innerHTML = `
+                    <div class="card h-100 review-card" data-rating="${rating}">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-2">
+                                <h5 class="card-title">${name}</h5>
+                                <div class="text-warning">${starsHTML}</div>
+                            </div>
+                            <p class="card-text">"${reviewText}"</p>
+                        </div>
+                        <div class="card-footer text-muted">
+                            ${serviceType}
+                            <div class="mt-2 small text-end">Just now</div>
+                        </div>
+                    </div>
+                `;
+                
+                // Add to the beginning of the list
+                reviewsList.prepend(reviewCard);
+            }
+            
+            // Filter and Sort Reviews
+            const ratingFilter = document.getElementById('ratingFilter');
+            const reviewSort = document.getElementById('reviewSort');
+            
+            if (ratingFilter && reviewSort) {
+                function filterAndSortReviews() {
+                    const reviewCards = document.querySelectorAll('.review-card');
+                    const reviewsList = document.getElementById('reviewsList');
+                    const filterValue = ratingFilter.value;
+                    const sortValue = reviewSort.value;
+                    
+                    // Create array from NodeList for sorting
+                    const reviewsArray = Array.from(reviewCards);
+                    
+                    // Filter reviews
+                    const filteredReviews = reviewsArray.filter(card => {
+                        if (filterValue === 'all') return true;
+                        return card.getAttribute('data-rating') === filterValue;
+                    });
+                    
+                    // Sort reviews
+                    filteredReviews.sort((a, b) => {
+                        const ratingA = parseInt(a.getAttribute('data-rating'));
+                        const ratingB = parseInt(b.getAttribute('data-rating'));
+                        
+                        if (sortValue === 'highest') {
+                            return ratingB - ratingA;
+                        } else if (sortValue === 'lowest') {
+                            return ratingA - ratingB;
+                        } else {
+                            // Default to newest (we'll use DOM order as a proxy for date)
+                            return 0;
+                        }
+                    });
+                    
+                    // Clear current reviews
+                    const parentCards = [];
+                    filteredReviews.forEach(card => {
+                        parentCards.push(card.closest('.col-lg-4.col-md-6.mb-4'));
+                    });
+                    
+                    // Hide all reviews
+                    reviewsArray.forEach(card => {
+                        const parent = card.closest('.col-lg-4.col-md-6.mb-4');
+                        parent.style.display = 'none';
+                    });
+                    
+                    // Show filtered and sorted reviews
+                    parentCards.forEach(parent => {
+                        parent.style.display = 'block';
+                        reviewsList.appendChild(parent);
+                    });
+                }
+                
+                // Add event listeners for filter and sort
+                ratingFilter.addEventListener('change', filterAndSortReviews);
+                reviewSort.addEventListener('change', filterAndSortReviews);
+            }
+            
+            // Load More Reviews button
+            const loadMoreBtn = document.getElementById('loadMoreReviews');
+            if (loadMoreBtn) {
+                loadMoreBtn.addEventListener('click', function() {
+                    // In a real app, this would load more reviews from the server
+                    // For demo purposes, we'll add some mock reviews
+                    const mockReviews = [
+                        {name: 'Michael P.', rating: 5, serviceType: 'Flat Tire', text: 'Driver was very friendly and fixed my flat tire quickly. Great service!'},
+                        {name: 'Jennifer K.', rating: 3, serviceType: 'Dead Battery', text: 'Service was okay but took longer than expected to arrive.'},
+                        {name: 'David W.', rating: 4, serviceType: 'Emergency Tow', text: 'Responsive service and reasonable pricing. Would use again.'}
+                    ];
+                    
+                    mockReviews.forEach(review => {
+                        addNewReview(review.name, review.rating, review.serviceType, review.text);
+                    });
+                    
+                    // Apply current filters
+                    if (typeof filterAndSortReviews === 'function') {
+                        filterAndSortReviews();
+                    }
+                    
+                    // Hide button after loading all mock reviews
+                    this.style.display = 'none';
+                    this.insertAdjacentHTML('afterend', '<p class="text-muted mt-2">All reviews loaded</p>');
+                });
+            }
+        });
+    </script>
+    
+    <style>
+        /* Star Rating Styles */
+        .rating-stars {
+            font-size: 24px;
+            color: #ccc;
+            cursor: pointer;
+        }
+        
+        .rating-stars .star {
+            margin-right: 5px;
+            transition: color 0.2s;
+        }
+        
+        .rating-stars .star:hover,
+        .rating-stars .star.active {
+            color: #ffc107;
+        }
+        
+        /* Review Card Hover Effect */
+        .review-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+    </style>
+</body>
+</html>

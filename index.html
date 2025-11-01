@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyTowingVan - Emergency Towing Services</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>MyTowingVan</h1>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#login" class="btn-login">Login</a></li>
+                <li><a href="#signup" class="btn-signup">Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Fast & Reliable Towing Services</h1>
+                <p>Get immediate assistance for your vehicle anywhere, anytime.</p>
+                <button class="btn-primary" id="request-tow">Request a Tow Now</button>
+                <button class="btn-secondary" id="schedule-tow">Schedule a Tow</button>
+            </div>
+        </section>
+
+        <!-- Request Tow Form (Initially Hidden) -->
+        <section class="request-form" id="request-form">
+            <div class="form-container">
+                <h2>Request a Towing Van</h2>
+                <form id="tow-request-form">
+                    <div class="form-group">
+                        <label for="location">Your Location</label>
+                        <input type="text" id="location" placeholder="Enter your current location" required>
+                        <button type="button" class="btn-location"><i class="fas fa-map-marker-alt"></i> Use Current Location</button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="destination">Destination</label>
+                        <input type="text" id="destination" placeholder="Where do you want your vehicle towed?">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="vehicle-type">Vehicle Type</label>
+                        <select id="vehicle-type" required>
+                            <option value="">Select your vehicle type</option>
+                            <option value="sedan">Sedan</option>
+                            <option value="suv">SUV</option>
+                            <option value="truck">Truck</option>
+                            <option value="motorcycle">Motorcycle</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="issue">Issue Description</label>
+                        <textarea id="issue" placeholder="Describe your vehicle issue"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="photo-upload">Upload Photos/Videos (Optional)</label>
+                        <input type="file" id="photo-upload" accept="image/*,video/*" multiple>
+                        <div class="upload-preview" id="upload-preview"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn-primary">Submit Request</button>
+                        <button type="button" class="btn-secondary" id="cancel-request">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services" id="services">
+            <h2>Our Towing Services</h2>
+            <div class="services-container">
+                <div class="service-card">
+                    <i class="fas fa-truck"></i>
+                    <h3>Emergency Towing</h3>
+                    <p>24/7 emergency towing services for breakdowns and accidents.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-car-battery"></i>
+                    <h3>Battery Jump Start</h3>
+                    <p>Quick battery jump start to get you back on the road.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-gas-pump"></i>
+                    <h3>Fuel Delivery</h3>
+                    <p>Ran out of gas? We'll bring fuel to your location.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-key"></i>
+                    <h3>Lockout Services</h3>
+                    <p>Locked your keys in the car? We can help you get back in.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="how-it-works">
+            <h2>How It Works</h2>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Request a Tow</h3>
+                    <p>Submit your location and vehicle details through our app.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Get Matched</h3>
+                    <p>We'll match you with the nearest available towing service.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Track in Real-Time</h3>
+                    <p>Track your towing van's arrival with real-time updates.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Safe Delivery</h3>
+                    <p>Your vehicle will be safely towed to your desired location.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section class="reviews" id="reviews">
+            <h2>Customer Reviews</h2>
+            <div class="reviews-container">
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://via.placeholder.com/50" alt="User Avatar">
+                        <div>
+                            <h4>John Smith</h4>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Incredible service! My car broke down on the highway and they were there within 20 minutes. The driver was professional and helpful.</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://via.placeholder.com/50" alt="User Avatar">
+                        <div>
+                            <h4>Sarah Johnson</h4>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Great app and service. The real-time tracking feature gave me peace of mind knowing exactly when help would arrive.</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://via.placeholder.com/50" alt="User Avatar">
+                        <div>
+                            <h4>Michael Brown</h4>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Used the scheduled towing service for my vehicle maintenance. The process was smooth and the driver arrived right on time.</p>
+                </div>
+            </div>
+            <button class="btn-secondary" id="write-review">Write a Review</button>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact" id="contact">
+            <h2>Contact Us</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <p>Emergency Hotline: <a href="tel:1-800-TOW-HELP">1-800-TOW-HELP</a></p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <p>Email: <a href="mailto:support@mytowingvan.com">support@mytowingvan.com</a></p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>Headquarters: 123 Towing Street, City, State 12345</p>
+                    </div>
+                    <div class="social-media">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-logo">
+                <h2>MyTowingVan</h2>
+                <p>Your reliable partner on the road.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="#">Emergency Towing</a></li>
+                    <li><a href="#">Battery Jump Start</a></li>
+                    <li><a href="#">Fuel Delivery</a></li>
+                    <li><a href="#">Lockout Services</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Become a Partner</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 MyTowingVan. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Login</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Your Password" required>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn-primary">Login</button>
+                </div>
+                <p class="form-footer">Don't have an account? <a href="#" id="show-signup">Sign Up</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signup-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Sign Up</h2>
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" placeholder="Your Full Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-phone">Phone Number</label>
+                    <input type="tel" id="signup-phone" placeholder="Your Phone Number" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" placeholder="Create Password" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-confirm-password">Confirm Password</label>
+                    <input type="password" id="signup-confirm-password" placeholder="Confirm Password" required>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn-primary">Sign Up</button>
+                </div>
+                <p class="form-footer">Already have an account? <a href="#" id="show-login">Login</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Emergency Support Modal -->
+    <div class="modal" id="emergency-modal">
+        <div class="modal-content emergency-content">
+            <span class="close-modal">&times;</span>
+            <h2>Emergency Support</h2>
+            <div class="emergency-options">
+                <a href="tel:1-800-TOW-HELP" class="emergency-call">
+                    <i class="fas fa-phone"></i>
+                    <span>Call Emergency Hotline</span>
+                </a>
+                <button class="emergency-chat">
+                    <i class="fas fa-comment-dots"></i>
+                    <span>Chat with Support</span>
+                </button>
+            </div>
+            <div class="emergency-info">
+                <p>For immediate assistance, please call our 24/7 emergency hotline or start a chat with our support team.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Support Interface (Initially Hidden) -->
+    <div class="chat-container" id="chat-container">
+        <div class="chat-header">
+            <h3>Customer Support</h3>
+            <button id="minimize-chat"><i class="fas fa-minus"></i></button>
+            <button id="close-chat"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+            <div class="message support-message">
+                <p>Hello! How can we help you today?</p>
+                <span class="message-time">Just now</span>
+            </div>
+        </div>
+        <div class="chat-input">
+            <textarea id="chat-message-input" placeholder="Type your message..."></textarea>
+            <button id="send-message"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Emergency Button (Fixed at Bottom Right) -->
+    <button class="emergency-button" id="emergency-button">
+        <i class="fas fa-exclamation-circle"></i>
+        <span>Emergency</span>
+    </button>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
